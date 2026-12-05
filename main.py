@@ -754,7 +754,11 @@ def main():
     if not out_dir:
         here = os.path.dirname(os.path.abspath(__file__))
         out_dir = os.path.join(here, "output")
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        if not os.path.isdir(out_dir):
+            raise
     cv = Canvas(W, H, PAPER)
     draw_page(cv)
     path = os.path.join(out_dir, "entry.png")
